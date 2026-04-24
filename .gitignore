@@ -1,0 +1,97 @@
+node_modules/
+.expo/
+.expo-shared/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-workspace
+build/
+.gradle/
+local.properties
+*.iml
+.classpath
+.project
+.settings/
+.c9/
+*.launch
+.cache-loader/
+dist/
+.next/
+out/
+.nuxt/
+.cache/
+.vuepress/dist/
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+# Environment variables
+.env*
+!.env.example
+
+# Temporary files
+.tmp
+tmp
+temp
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+coverage/
+.nyc_output/
+
+# Dependencies
+node_modules/
+/dist/
+/build/
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+
+# Android
+android/app/debug/
+android/app/release/
+android/local.properties
+
+# iOS
+ios/Pods/
+ios/Podfile.lock
+ios/*.xcworkspace/
+ios/*.xcodeproj/xcuserdata/
+
+# Etc
+*.orig
+.cache
+.venv
+venv/
+ENV/

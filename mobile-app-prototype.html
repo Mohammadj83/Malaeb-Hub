@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تصميم Stadium Hub</title>
+  <style>
+    :root {
+      --bg: #0d1412;
+      --bg-2: #13201c;
+      --surface: rgba(22, 32, 29, 0.94);
+      --surface-2: rgba(29, 42, 38, 0.98);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #f6f7f2;
+      --muted: #9fb0a7;
+      --primary: #b7ff4a;
+      --secondary: #f4c95d;
+      --danger: #ff6b6b;
+      --shadow: 0 24px 50px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(183, 255, 74, 0.14), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(244, 201, 93, 0.1), transparent 26%),
+        linear-gradient(160deg, #07100d 0%, var(--bg) 55%, var(--bg-2) 100%);
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+
+    .deck {
+      width: min(1560px, 100%);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .phone {
+      position: relative;
+      padding: 14px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(16, 24, 21, 0.95), rgba(10, 16, 14, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0 49%, rgba(183, 255, 74, 0.03) 49% 51%, transparent 51% 100%),
+        linear-gradient(transparent 0 49%, rgba(183, 255, 74, 0.03) 49% 51%, transparent 51% 100%);
+      background-size: 56px 56px;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      min-height: 790px;
+      padding: 20px 18px 96px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(11, 17, 15, 0.95), rgba(17, 26, 23, 0.98));
+    }
+
+    .notch {
+      width: 124px;
+      height: 26px;
+      margin: -20px auto 16px;
+      border-radius: 0 0 18px 18px;
+      background: #050806;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 10px;
+      max-width: 240px;
+      font-size: 33px;
+      line-height: 1.02;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel, .hero-card, .venue-card, .review, .stat, .chip, .nav, .field, .map-card, .rating-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+    }
+
+    .search-box {
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-card {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(183, 255, 74, 0.18), rgba(244, 201, 93, 0.1)),
+        linear-gradient(180deg, rgba(23, 35, 31, 0.98), rgba(15, 22, 20, 0.98));
+    }
+
+    .hero-visual, .venue-image, .map-visual {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(183, 255, 74, 0.3), transparent 25%),
+        linear-gradient(145deg, #1d5c37, #123120 62%, #0c1713);
+    }
+
+    .hero-visual {
+      height: 180px;
+      margin-top: 16px;
+    }
+
+    .venue-image {
+      height: 148px;
+      margin-bottom: 14px;
+    }
+
+    .hero-visual::before, .venue-image::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.22) 49% 51%, transparent 51%),
+        linear-gradient(transparent 49%, rgba(255, 255, 255, 0.14) 49% 51%, transparent 51%);
+    }
+
+    .hero-visual::after, .venue-image::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .panel, .venue-card, .review, .map-card, .rating-card {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 22px;
+    }
+
+    .chips, .stats, .ratings {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #11210f;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .price {
+      color: var(--secondary);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cta {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), #e6ff8f);
+      color: #122010;
+    }
+
+    .cta.alt {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .cta.danger {
+      background: linear-gradient(90deg, #ff8585, var(--danger));
+      color: #fff;
+    }
+
+    .dual-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      flex: 1 1 90px;
+      min-width: 90px;
+      padding: 12px;
+      border-radius: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 20px;
+    }
+
+    .field {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+    }
+
+    .field strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field span {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .map-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .map-visual {
+      height: 150px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(183, 255, 74, 0.18), transparent 22%),
+        linear-gradient(135deg, #22352d, #182620);
+    }
+
+    .map-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .map-visual::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--danger);
+      top: 48%;
+      left: 48%;
+      box-shadow: 0 0 0 8px rgba(255, 107, 107, 0.18);
+    }
+
+    .map-label {
+      padding: 14px 16px;
+    }
+
+    .ratings {
+      margin-top: 12px;
+    }
+
+    .rating-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .nav {
+      position: absolute;
+      right: 18px;
+      left: 18px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: rgba(20, 29, 26, 0.94);
+    }
+
+    .nav span {
+      flex: 1;
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .nav .active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .small {
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="eyebrow">الرئيسية</div>
+        <h1>كل الملاعب في مكان واحد</h1>
+        <p style="margin-top: 12px;">الشاشة الرئيسية تعرض جميع الملاعب مع بحث سريع وفلاتر واضحة للوصول إلى الملعب المناسب.</p>
+
+        <div class="search-box">ابحث باسم الملعب أو المنطقة أو رقم التواصل</div>
+
+        <div class="hero-card">
+          <div class="row">
+            <div>
+              <div class="eyebrow">ملخص سريع</div>
+              <h2>24 ملعبًا متاحًا</h2>
+            </div>
+            <div class="price">الخليل</div>
+          </div>
+          <div class="hero-visual"></div>
+          <div class="meta">
+            <span>بحث مباشر</span>
+            <span>فلترة ذكية</span>
+            <span>الأعلى تقييمًا</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row">
+            <h2 style="font-size: 19px;">الفلاتر</h2>
+            <p class="small">تحديث فوري</p>
+          </div>
+          <div class="chips" style="margin-top: 12px;">
+            <div class="chip active">كرة قدم</div>
+            <div class="chip">الخليل</div>
+            <div class="chip">أقل سعر</div>
+            <div class="chip">الأعلى تقييمًا</div>
+          </div>
+        </div>
+
+        <div class="venue-card">
+          <div class="row">
+            <div>
+              <h2 style="font-size: 20px;">ملعب جرين أرينا</h2>
+              <p class="small">الحاووز الثاني - الخليل</p>
+            </div>
+            <span class="price">★ 4.9</span>
+          </div>
+          <div class="meta">
+            <span>48 شيكل / الساعة</span>
+            <span>صاحب الملعب: أحمد</span>
+            <span>صور متعددة</span>
+          </div>
+        </div>
+
+        <div class="venue-card">
+          <div class="row">
+            <div>
+              <h2 style="font-size: 18px;">ملعب النخبة</h2>
+              <p class="small">عين سارة - الخليل</p>
+            </div>
+            <span class="price">★ 4.7</span>
+          </div>
+          <div class="meta">
+            <span>42 شيكل / الساعة</span>
+            <span>مضاء ليلًا</span>
+            <span>اتصال مباشر</span>
+          </div>
+        </div>
+
+        <div class="nav">
+          <span class="active">قائمة الرئيسية</span>
+          <span>الملاعب</span>
+          <span>التقييمات</span>
+          <span>الإدارة</span>
+          <span>المدير</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="eyebrow">قائمة الملاعب</div>
+        <h2>بحث وتصفية</h2>
+        <p>كل الملاعب تظهر في قائمة قابلة للبحث والفلترة حسب الاسم والموقع والسعر والتقييم.</p>
+
+        <div class="search-box">فلتر: الاسم، الموقع، السعر، التقييم، نوع الرياضة</div>
+
+        <div class="panel">
+          <div class="chips">
+            <div class="chip active">أقل من 50 شيكل</div>
+            <div class="chip">قريب مني</div>
+            <div class="chip">مواقف</div>
+            <div class="chip">إضاءة</div>
+          </div>
+        </div>
+
+        <div class="venue-card">
+          <div class="venue-image"></div>
+          <div class="row">
+            <div>
+              <h2 style="font-size: 20px;">ملعب جرين أرينا</h2>
+              <p class="small">الخليل الغربية - يبعد 8 دقائق</p>
+            </div>
+            <div class="price">48 شيكل</div>
+          </div>
+          <div class="meta">
+            <span>صاحب الملعب: أحمد الجعبري</span>
+            <span>0599000000</span>
+            <span>★ 4.9</span>
+          </div>
+          <button class="cta">عرض التفاصيل</button>
+        </div>
+
+        <div class="venue-card">
+          <div class="row">
+            <div>
+              <h2 style="font-size: 18px;">ملعب السهول</h2>
+              <p class="small">راس الجورة - الخليل</p>
+            </div>
+            <div class="price">39 شيكل</div>
+          </div>
+          <div class="meta">
+            <span>★ 4.5</span>
+            <span>غرف تبديل</span>
+            <span>رابط خرائط</span>
+          </div>
+        </div>
+
+        <div class="nav">
+          <span>قائمة الرئيسية</span>
+          <span class="active">الملاعب</span>
+          <span>التقييمات</span>
+          <span>الإدارة</span>
+          <span>المدير</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="eyebrow">تفاصيل الملعب</div>
+        <h2>ملعب جرين أرينا</h2>
+        <p>صفحة كاملة تعرض الاسم والموقع والصور والتواصل والخريطة وإمكانية تقييم الملعب.</p>
+
+        <div class="hero-visual" style="height: 210px;"></div>
+
+        <div class="stats" style="margin-top: 14px;">
+          <div class="stat">
+            <span class="small">التقييم</span>
+            <strong>4.9</strong>
+          </div>
+          <div class="stat">
+            <span class="small">المسافة</span>
+            <strong>1.2 كم</strong>
+          </div>
+          <div class="stat">
+            <span class="small">السعر</span>
+            <strong>48 شيكل</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row">
+            <h2 style="font-size: 19px;">بيانات الملعب</h2>
+            <span class="small">معلومات كاملة</span>
+          </div>
+          <div class="meta" style="margin-top: 12px;">
+            <span>الموقع: الحاووز الثاني - الخليل</span>
+            <span>رقم التواصل: 0599000000</span>
+            <span>صاحب الملعب: أحمد الجعبري</span>
+            <span>إضاءة، مواقف، غرف تبديل</span>
+          </div>
+          <div class="dual-actions">
+            <button class="cta">اتصال</button>
+            <button class="cta alt">فتح خرائط جوجل</button>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-visual"></div>
+          <div class="map-label">
+            <p>عرض موقع الملعب مباشرة على خريطة جوجل من داخل صفحة التفاصيل.</p>
+          </div>
+        </div>
+
+        <div class="rating-card">
+          <div class="row">
+            <h2 style="font-size: 19px;">التقييمات</h2>
+            <span class="small">إضافة تقييم متاحة</span>
+          </div>
+          <div class="ratings">
+            <div class="rating-pill">★ 5</div>
+            <div class="rating-pill">★ 4</div>
+            <div class="rating-pill">★ 3</div>
+            <div class="rating-pill">★ 2</div>
+          </div>
+          <button class="cta">إضافة تقييم</button>
+        </div>
+
+        <div class="review">
+          <div class="row">
+            <strong>أحدث مراجعة</strong>
+            <span class="price">★ 4.9</span>
+          </div>
+          <p style="margin-top: 8px;">الملعب نظيف، الإضاءة ممتازة، والوصول إليه سهل جدًا من خلال خرائط جوجل.</p>
+        </div>
+
+        <div class="nav">
+          <span>قائمة الرئيسية</span>
+          <span>الملاعب</span>
+          <span class="active">التقييمات</span>
+          <span>الإدارة</span>
+          <span>المدير</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="eyebrow">لوحة المدير</div>
+        <h2>إضافة ملعب جديد</h2>
+        <p>هذه الشاشة مخصصة لمدير التطبيق فقط، ومن خلالها يمكن إضافة ملعب أو تعديل بياناته أو حذفه.</p>
+
+        <div class="field">
+          <strong>اسم الملعب</strong>
+          <span>ملعب جرين أرينا</span>
+        </div>
+        <div class="field">
+          <strong>نوع الرياضة</strong>
+          <span>كرة قدم خماسية</span>
+        </div>
+        <div class="field">
+          <strong>الموقع</strong>
+          <span>الخليل - الحاووز الثاني</span>
+        </div>
+        <div class="field">
+          <strong>رابط خرائط جوجل</strong>
+          <span>maps.google.com/...</span>
+        </div>
+        <div class="field">
+          <strong>اسم صاحب الملعب</strong>
+          <span>أحمد الجعبري</span>
+        </div>
+        <div class="field">
+          <strong>رقم صاحب الملعب</strong>
+          <span>0599000000</span>
+        </div>
+        <div class="field">
+          <strong>السعر</strong>
+          <span>48 شيكل / الساعة</span>
+        </div>
+        <div class="field">
+          <strong>الصور</strong>
+          <span>رفع صور متعددة للملعب</span>
+        </div>
+        <div class="field">
+          <strong>تفاصيل إضافية</strong>
+          <span>إضاءة، مواقف سيارات، غرف تبديل، وصف الملعب</span>
+        </div>
+
+        <div class="dual-actions">
+          <button class="cta">حفظ الإضافة</button>
+          <button class="cta alt">تعديل البيانات</button>
+        </div>
+        <button class="cta danger">حذف الملعب</button>
+
+        <div class="nav">
+          <span>قائمة الرئيسية</span>
+          <span>الملاعب</span>
+          <span>التقييمات</span>
+          <span class="active">الإدارة</span>
+          <span>المدير</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

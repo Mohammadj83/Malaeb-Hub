@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "Malaeb Hub",
+    "slug": "malaeb-hub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0d1412"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.malaebhub.app",
+      "buildNumber": "1.0.0",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "نحتاج الوصول إلى موقعك لعرض الملاعب القريبة",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "نحتاج الوصول إلى موقعك لعرض الملاعب القريبة",
+        "NSPhotoLibraryUsageDescription": "نحتاج الوصول إلى الصور لتحميل صور الملاعب",
+        "NSCameraUsageDescription": "نحتاج الوصول إلى الكاميرا لالتقاط صور الملاعب",
+        "UIRequiredDeviceCapabilities": [
+          "telephony"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.malaebhub.app",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "CALL_PHONE"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0d1412"
+      },
+      "edgeToEdgeEnabled": true,
+      "usesCleartextTraffic": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
+        }
+      ]
+    ]
+  }
+}
